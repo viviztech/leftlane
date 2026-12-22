@@ -1,0 +1,1 @@
+<rss version="2.0"><channel><title>Left Lane Tamil</title><link>{{ url('/') }}</link><description>Left Lane Tamil</description>@foreach($stories as $s)<item><title>{{ $s->approved['title'] }}</title><link>{{ route('story',$s->slug) }}</link><guid>{{ route('story',$s->slug) }}</guid></item>@endforeach</channel></rss>

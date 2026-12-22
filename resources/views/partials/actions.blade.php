@@ -1,0 +1,3 @@
+@php($saved=in_array($story->id,session('saved',[]),true))
+<div class="post-actions"><form method="post" action="{{ url('/story/'.$story->slug.'/bookmark') }}">@csrf<input type="hidden" name="save" value="{{ $saved?'0':'1' }}"><button aria-pressed="{{ $saved?'true':'false' }}"><span aria-hidden="true">{{ $saved?'★':'☆' }}</span> {{ $saved?'சேமித்தது':'சேமி' }}</button></form>
+<a data-share href="https://wa.me/?text={{ rawurlencode($story->approved['title'].' '.route('story',$story->slug).'?utm_source=whatsapp') }}" data-url="{{ route('story',$story->slug) }}?utm_source=share" data-title="{{ $story->approved['title'] }}"><span aria-hidden="true">↗</span> பகிர்</a></div>

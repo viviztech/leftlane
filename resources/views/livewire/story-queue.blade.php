@@ -1,0 +1,5 @@
+<div><div class="admin-filters"><label class="field">Find article<input type="search" wire:model.live.debounce.300ms="search" placeholder="Search headlines"></label>
+<label class="field">Status<select wire:model.live="status"><option value="">All current articles</option>@foreach(['draft','review','scheduled','published','trash'] as $state)<option value="{{ $state }}">{{ ucfirst($state) }}</option>@endforeach</select></label></div>
+<div class="admin-list">@forelse($stories as $s)<div wire:key="article-{{ $s->id }}"><strong>{{ $s->working['title'] }}</strong><span>{{ $s->working['section']??'' }}</span><span>{{ $s->trashed()?'Trash':($s->published_at?->isFuture()?'Scheduled':ucfirst($s->status)) }}</span>
+@if(!$s->trashed())<a href="/desk/edit/{{ $s->id }}">Edit article →</a>@elseif(auth()->user()->role==='editor')<form method="post" action="/desk/articles/{{ $s->id }}/recover">@csrf<button>Restore as draft</button></form>@endif</div>
+@empty<p>No matching articles.</p>@endforelse</div>{{ $stories->links() }}</div>
